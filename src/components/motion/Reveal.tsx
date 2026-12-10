@@ -10,38 +10,44 @@ import { gsap, useGSAP } from "@/lib/gsap";
  */
 export function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  // Переживає повернення на сторінку (Next ховає її, а не знищує), тож поява не повторюється.
+  // Нещодавні сторінки Next ховає, а не знищує: при поверненні на них поява не повторюється.
+  // Давнішу сторінку Next будує заново, і там поява буде знову.
   const shown = useRef(false);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const el = ref.current;
-        if (!el || shown.current) return;
-        if (el.getBoundingClientRect().top < window.innerHeight) {
-          shown.current = true;
-          return;
-        }
-        // До появи блок лише прозорий, без зсуву: інакше перехід за посиланням #id зупинявся б на 24px вище.
-        gsap.set(el, { opacity: 0 });
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-            ease: "power2.out",
-            immediateRender: false,
-            clearProps: "opacity,transform",
-            onStart: () => {
-              shown.current = true;
+      mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+        const setup = () => {
+          const el = ref.current;
+          if (!el || shown.current) return;
+          if (el.getBoundingClientRect().top < window.innerHeight) {
+            shown.current = true;
+            return;
+          }
+          // До появи блок лише прозорий, без зсуву: інакше перехід за посиланням #id зупинявся б на 24px вище.
+          gsap.set(el, { opacity: 0 });
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
+              ease: "power2.out",
+              immediateRender: false,
+              clearProps: "opacity,transform",
+              onStart: () => {
+                shown.current = true;
+              },
+              // clamp: блок унизу сторінки, який не доскролити до 85% висоти, все одно з'явиться.
+              scrollTrigger: { trigger: el, start: "clamp(top 85%)", once: true },
             },
-            // clamp: блок унизу сторінки, який не доскролити до 85% висоти, все одно з'явиться.
-            scrollTrigger: { trigger: el, start: "clamp(top 85%)", once: true },
-          },
-        );
+          );
+        };
+        // Міряємо на наступному кадрі: під час переходу між сторінками Next ще не повернув скрол нагору.
+        const frame = requestAnimationFrame(() => context.add(setup));
+        return () => cancelAnimationFrame(frame);
       });
     },
     { scope: ref },

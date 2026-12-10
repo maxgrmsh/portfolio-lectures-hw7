@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/Reveal";
 import { Contact } from "@/components/sections/Contact";
 import { WorkList } from "@/components/sections/WorkList";
 import { getPublishedWorks } from "@/lib/work";
@@ -42,15 +43,19 @@ export default async function WorkPage() {
         )}
       </section>
 
-      <section id="work-list" aria-label="Список робіт" className="scroll-mt-8">
-        {works.length > 0 ? (
-          <WorkList works={works} featureFirst headingLevel="h2" />
-        ) : (
-          <p className="font-sans text-lead text-ink-muted">Роботи з&apos;являться тут незабаром.</p>
-        )}
-      </section>
+      <Reveal>
+        <section id="work-list" aria-label="Список робіт" className="scroll-mt-8">
+          {works.length > 0 ? (
+            <WorkList works={works} featureFirst headingLevel="h2" />
+          ) : (
+            <p className="font-sans text-lead text-ink-muted">Роботи з&apos;являться тут незабаром.</p>
+          )}
+        </section>
+      </Reveal>
 
-      <Contact index="02" />
+      <Reveal>
+        <Contact index="02" />
+      </Reveal>
     </main>
   );
 }

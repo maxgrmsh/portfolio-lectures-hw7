@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/motion/Reveal";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { Contact } from "@/components/sections/Contact";
@@ -140,17 +141,21 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
       </article>
 
       {others.length > 0 && (
-        <section id="work-others" aria-labelledby="work-others-title" className="flex scroll-mt-8 flex-col gap-8">
-          <SectionHeader id="work-others-title" index="02" label="Роботи" title="Інші роботи">
-            <Link href="/work" className={backLink}>
-              Усі роботи →
-            </Link>
-          </SectionHeader>
-          <WorkList works={others} indexes={otherIndexes} />
-        </section>
+        <Reveal>
+          <section id="work-others" aria-labelledby="work-others-title" className="flex scroll-mt-8 flex-col gap-8">
+            <SectionHeader id="work-others-title" index="02" label="Роботи" title="Інші роботи">
+              <Link href="/work" className={backLink}>
+                Усі роботи →
+              </Link>
+            </SectionHeader>
+            <WorkList works={others} indexes={otherIndexes} />
+          </section>
+        </Reveal>
       )}
 
-      <Contact index={others.length > 0 ? "03" : "02"} />
+      <Reveal>
+        <Contact index={others.length > 0 ? "03" : "02"} />
+      </Reveal>
     </main>
   );
 }

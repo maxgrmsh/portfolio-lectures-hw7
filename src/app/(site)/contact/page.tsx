@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFaq } from "@/components/sections/ContactFaq";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
@@ -9,10 +10,18 @@ export default function ContactPage() {
     /* Секції по порядку з docs/contact.md; відстань між ними — токен розкладки section. */
     <main className="flex flex-col gap-section pb-section">
       <ContactIntro />
-      <ContactChannels />
-      <ContactSteps />
-      <ContactFormSection />
-      <ContactFaq />
+      <Reveal>
+        <ContactChannels />
+      </Reveal>
+      <Reveal>
+        <ContactSteps />
+      </Reveal>
+      <Reveal>
+        <ContactFormSection />
+      </Reveal>
+      <Reveal>
+        <ContactFaq />
+      </Reveal>
     </main>
   );
 }
