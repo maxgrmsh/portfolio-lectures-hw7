@@ -14,6 +14,7 @@ export interface WorkListProps {
 /**
  * Сітка карток робіт: 375 — одна колонка, 768 — дві, від 1024 — три (або дві під великою карткою).
  * Картки в ряду однакової висоти.
+ * `data-reveal-item` позначає картки для появи по черзі (`<Reveal cards>` довкола секції чи сітки).
  */
 export function WorkList({ works, featureFirst = false, indexes, headingLevel = "h3" }: WorkListProps) {
   const [first, ...rest] = works;
@@ -23,19 +24,21 @@ export function WorkList({ works, featureFirst = false, indexes, headingLevel = 
   return (
     <div className="flex flex-col gap-8">
       {featureFirst && first && (
-        <WorkCard
-          variant="featured"
-          headingLevel={headingLevel}
-          href={`/work/${first.slug}`}
-          index={indexOf(0)}
-          title={first.title}
-          role={first.role}
-          year={first.year}
-          tags={first.tags}
-          description={first.summary}
-          cover={first.cover ?? undefined}
-          coverAlt={first.coverAlt}
-        />
+        <div data-reveal-item>
+          <WorkCard
+            variant="featured"
+            headingLevel={headingLevel}
+            href={`/work/${first.slug}`}
+            index={indexOf(0)}
+            title={first.title}
+            role={first.role}
+            year={first.year}
+            tags={first.tags}
+            description={first.summary}
+            cover={first.cover ?? undefined}
+            coverAlt={first.coverAlt}
+          />
+        </div>
       )}
       {items.length > 0 && (
         <ul className={`grid gap-8 md:grid-cols-2 ${featureFirst || items.length < 3 ? "" : "lg:grid-cols-3"}`}>
@@ -43,7 +46,7 @@ export function WorkList({ works, featureFirst = false, indexes, headingLevel = 
             // У сітці з великою першою карткою непарна остання не лишається сама: стає великою на всю ширину.
             const lastAlone = featureFirst && items.length % 2 === 1 && i === items.length - 1;
             return (
-            <li key={work.slug} className={`flex ${lastAlone ? "md:col-span-2" : ""}`}>
+            <li key={work.slug} data-reveal-item className={`flex ${lastAlone ? "md:col-span-2" : ""}`}>
               <div className="w-full">
                 <WorkCard
                   variant={lastAlone ? "featured" : "default"}

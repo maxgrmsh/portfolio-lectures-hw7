@@ -43,7 +43,7 @@ export default async function WorkPage() {
         )}
       </section>
 
-      <Reveal>
+      <Reveal cards>
         <section id="work-list" aria-label="Список робіт" className="scroll-mt-8">
           {works.length > 0 ? (
             <WorkList works={works} featureFirst headingLevel="h2" />

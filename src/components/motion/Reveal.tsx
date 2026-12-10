@@ -1,18 +1,24 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+
+export interface RevealProps {
+  children: ReactNode;
+  /** З'являється не весь блок, а по черзі його частини з атрибутом `data-reveal-item` (картки кейсів). */
+  cards?: boolean;
+}
 
 /**
- * Плавна поява блоку при скролі: трохи піднімається і проявляється, один раз.
- * Блок, який уже на екрані (або вище) під час завантаження, не ховаємо: інакше він би блимнув.
- * Ховаємо лише прозорістю, тож блок лишається доступним з клавіатури й для екранних читалок.
+ * Плавна поява при скролі: трохи піднімається і проявляється, один раз.
+ * Те, що вже на екрані (або вище) під час завантаження, не ховаємо: інакше воно б блимнуло.
+ * Ховаємо лише прозорістю, тож вміст лишається доступним з клавіатури й для екранних читалок.
  */
-export function Reveal({ children }: { children: ReactNode }) {
+export function Reveal({ children, cards = false }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   // Нещодавні сторінки Next ховає, а не знищує: при поверненні на них поява не повторюється.
   // Давнішу сторінку Next будує заново, і там поява буде знову.
-  const shown = useRef(false);
+  const shown = useRef(new WeakSet<Element>());
 
   useGSAP(
     () => {
@@ -20,30 +26,40 @@ export function Reveal({ children }: { children: ReactNode }) {
       mm.add("(prefers-reduced-motion: no-preference)", (context) => {
         const setup = () => {
           const el = ref.current;
-          if (!el || shown.current) return;
-          if (el.getBoundingClientRect().top < window.innerHeight) {
-            shown.current = true;
-            return;
-          }
+          if (!el) return;
+          const targets = cards ? gsap.utils.toArray<HTMLElement>("[data-reveal-item]", el) : [el];
+          const waiting = targets.filter((target) => {
+            if (shown.current.has(target)) return false;
+            if (target.getBoundingClientRect().top >= window.innerHeight) return true;
+            shown.current.add(target);
+            return false;
+          });
+          if (waiting.length === 0) return;
           // До появи блок лише прозорий, без зсуву: інакше перехід за посиланням #id зупинявся б на 24px вище.
-          gsap.set(el, { opacity: 0 });
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.4,
-              ease: "power2.out",
-              immediateRender: false,
-              clearProps: "opacity,transform",
-              onStart: () => {
-                shown.current = true;
-              },
-              // clamp: блок унизу сторінки, який не доскролити до 85% висоти, все одно з'явиться.
-              scrollTrigger: { trigger: el, start: "clamp(top 85%)", once: true },
+          gsap.set(waiting, { opacity: 0 });
+          // batch: усе, що зайшло в екран разом (ряд карток), з'являється по черзі.
+          ScrollTrigger.batch(waiting, {
+            // clamp: блок унизу сторінки, який не доскролити до 85% висоти, все одно з'явиться.
+            start: "clamp(top 85%)",
+            once: true,
+            onEnter: (batch) => {
+              batch.forEach((target) => shown.current.add(target));
+              context.add(() => {
+                gsap.fromTo(
+                  batch,
+                  { opacity: 0, y: 24 },
+                  {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.4,
+                    stagger: 0.1,
+                    ease: "power2.out",
+                    clearProps: "opacity,transform",
+                  },
+                );
+              });
             },
-          );
+          });
         };
         // Міряємо на наступному кадрі: під час переходу між сторінками Next ще не повернув скрол нагору.
         const frame = requestAnimationFrame(() => context.add(setup));
