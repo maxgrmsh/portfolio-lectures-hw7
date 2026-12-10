@@ -24,6 +24,7 @@ export function Reveal({ children, cards = false }: RevealProps) {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+        let hidden: HTMLElement[] = [];
         const setup = () => {
           const el = ref.current;
           if (!el) return;
@@ -36,6 +37,7 @@ export function Reveal({ children, cards = false }: RevealProps) {
           });
           if (waiting.length === 0) return;
           // До появи блок лише прозорий, без зсуву: інакше перехід за посиланням #id зупинявся б на 24px вище.
+          hidden = waiting;
           gsap.set(waiting, { opacity: 0 });
           // batch: усе, що зайшло в екран разом (ряд карток), з'являється по черзі.
           ScrollTrigger.batch(waiting, {
@@ -63,7 +65,14 @@ export function Reveal({ children, cards = false }: RevealProps) {
         };
         // Міряємо на наступному кадрі: під час переходу між сторінками Next ще не повернув скрол нагору.
         const frame = requestAnimationFrame(() => context.add(setup));
-        return () => cancelAnimationFrame(frame);
+        return () => {
+          cancelAnimationFrame(frame);
+          // Коли Next ховає сторінку, GSAP відкочує анімації й може лишити opacity: 0.
+          // Прибираємо свої стилі самі, інакше після повернення вже показаний блок був би невидимим.
+          hidden.forEach((target) => {
+            ["opacity", "transform", "translate", "rotate", "scale"].forEach((prop) => target.style.removeProperty(prop));
+          });
+        };
       });
     },
     { scope: ref },
