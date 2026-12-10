@@ -28,8 +28,8 @@ export interface WorkCardProps {
 
 /**
  * Картка роботи: службовий рядок (номер і рік), обкладинка, назва, роль, опис, теги й «Читати кейс →».
- * Уся картка — одне посилання. Рамка ink, поверхня surface; на наведенні рамка й стрілка стають accent,
- * картка трохи піднімається. Обкладинка заповнює рамку `aspect-cover`, тож картинка будь-яких пропорцій
+ * Уся картка — одне посилання. Рамка ink, поверхня surface; на наведенні й у фокусі з клавіатури рамка
+ * й стрілка стають accent, картка трохи піднімається; під час натискання опускається й трохи стискається. Обкладинка заповнює рамку `aspect-cover`, тож картинка будь-яких пропорцій
  * не змінює висоту картки.
  */
 export function WorkCard({
@@ -50,12 +50,12 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className={`group flex h-full flex-col rounded-card border-2 border-ink bg-surface transition-transform duration-200 hover:-translate-y-2 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+      className={`group flex h-full flex-col rounded-card border-2 border-ink bg-surface transition duration-200 ease-out hover:-translate-y-2 hover:border-accent focus-visible:-translate-y-2 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink active:translate-y-0 active:scale-98 active:bg-canvas motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 motion-reduce:active:scale-100 ${
         featured ? "lg:grid lg:grid-cols-2" : ""
       }`}
     >
       <span
-        className={`flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-2 font-mono text-caption uppercase text-ink-muted group-hover:border-accent ${
+        className={`flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-2 font-mono text-caption uppercase text-ink-muted transition-colors duration-200 group-hover:border-accent group-focus-visible:border-accent motion-reduce:transition-none ${
           featured ? "lg:col-span-2" : ""
         }`}
       >
@@ -72,8 +72,8 @@ export function WorkCard({
       </span>
 
       <span
-        className={`relative block aspect-cover overflow-hidden bg-line ${
-          featured ? "lg:aspect-auto lg:min-h-full lg:border-r-2 lg:border-ink lg:group-hover:border-accent" : ""
+        className={`relative block aspect-cover overflow-hidden bg-line transition-colors duration-200 motion-reduce:transition-none ${
+          featured ? "lg:aspect-auto lg:min-h-full lg:border-r-2 lg:border-ink lg:group-hover:border-accent lg:group-focus-visible:border-accent" : ""
         }`}
       >
         {cover && (
@@ -88,7 +88,7 @@ export function WorkCard({
             }
             // Розмиття доступне лише для статичного імпорту: для адреси з public/ його немає.
             placeholder={typeof cover === "string" ? "empty" : "blur"}
-            className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="object-cover transition-transform duration-300 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
           />
         )}
       </span>
@@ -115,7 +115,7 @@ export function WorkCard({
             Читати кейс
             <span
               aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-2 group-hover:text-accent motion-reduce:transition-none"
+              className="transition duration-200 group-hover:translate-x-2 group-hover:text-accent group-focus-visible:translate-x-2 group-focus-visible:text-accent motion-reduce:transition-none"
             >
               →
             </span>

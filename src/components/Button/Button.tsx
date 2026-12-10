@@ -24,7 +24,7 @@ export interface ButtonProps {
 }
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control border-2 font-mono uppercase whitespace-nowrap transition-colors " +
+  "inline-flex items-center justify-center gap-2 rounded-control border-2 font-mono uppercase whitespace-nowrap transition duration-200 ease-out motion-reduce:transition-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const sizes: Record<ButtonSize, string> = {
@@ -33,9 +33,13 @@ const sizes: Record<ButtonSize, string> = {
 };
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "cursor-pointer border-accent bg-accent text-ink hover:border-ink hover:bg-ink hover:text-canvas",
-  secondary: "cursor-pointer border-ink-muted bg-transparent text-ink hover:border-ink hover:bg-surface",
+  primary:
+    "border-accent bg-accent text-ink hover:border-ink hover:bg-ink hover:text-canvas active:border-ink-muted active:bg-ink-muted active:text-canvas",
+  secondary: "border-ink-muted bg-transparent text-ink hover:border-ink hover:bg-surface active:bg-line",
 };
+
+// Натискання: кнопка трохи стискається. Лише для увімкненої.
+const pressStyle = "cursor-pointer active:scale-95 motion-reduce:active:scale-100";
 
 // Однаковий для обох варіантів: пунктирна межа line, текст ink-muted (5 : 1 на canvas).
 const disabledStyle = "cursor-not-allowed border-dashed border-line bg-transparent text-ink-muted";
@@ -55,7 +59,7 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const reasonId = useId();
-  const className = `${base} ${sizes[size]} ${disabled ? disabledStyle : variants[variant]}`;
+  const className = `${base} ${sizes[size]} ${disabled ? disabledStyle : `${pressStyle} ${variants[variant]}`}`;
   const describedBy = disabled && disabledReason ? reasonId : undefined;
 
   let control: ReactNode;

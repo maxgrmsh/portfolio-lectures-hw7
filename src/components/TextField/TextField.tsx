@@ -43,7 +43,7 @@ function ErrorIcon() {
 }
 
 const inputBase =
-  "w-full rounded-control border-2 px-4 py-3 font-sans text-body transition-colors " +
+  "w-full rounded-control border-2 px-4 py-3 font-sans text-body transition-colors duration-200 ease-out motion-reduce:transition-none " +
   "placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 /**
@@ -75,8 +75,8 @@ export function TextField({
   const state = disabled
     ? "cursor-not-allowed border-dashed border-line bg-canvas text-ink-muted"
     : showError
-      ? "border-danger bg-surface text-ink"
-      : "border-ink-muted bg-surface text-ink hover:border-ink";
+      ? "border-danger bg-surface text-ink hover:bg-canvas active:bg-canvas"
+      : "border-ink-muted bg-surface text-ink hover:border-ink focus-visible:border-ink active:bg-canvas";
 
   const fieldProps = {
     name,
