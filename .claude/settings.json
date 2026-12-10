@@ -25,5 +25,16 @@
       "Bash(git -C * push*)",
       "Bash(gh pr merge*)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "gsap-skills": {
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gsap-skills@gsap-skills": true
   }
 }
