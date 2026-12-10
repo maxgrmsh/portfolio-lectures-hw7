@@ -115,7 +115,7 @@ export function WorkCard({
             Читати кейс
             <span
               aria-hidden="true"
-              className="transition duration-200 group-hover:translate-x-2 group-hover:text-accent group-focus-visible:translate-x-2 group-focus-visible:text-accent motion-reduce:transition-none"
+              className="transition duration-200 group-hover:translate-x-2 group-hover:text-accent group-focus-visible:translate-x-2 group-focus-visible:text-accent motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-focus-visible:translate-x-0"
             >
               →
             </span>

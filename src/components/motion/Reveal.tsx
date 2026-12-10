@@ -11,6 +11,7 @@ export interface RevealProps {
 
 /**
  * Плавна поява при скролі: трохи піднімається і проявляється, один раз.
+ * Якщо в системі вимкнено рух (`prefers-reduced-motion`), лише проявляється, без зсуву.
  * Те, що вже на екрані (або вище) під час завантаження, не ховаємо: інакше воно б блимнуло.
  * Ховаємо лише прозорістю, тож вміст лишається доступним з клавіатури й для екранних читалок.
  */
@@ -23,7 +24,9 @@ export function Reveal({ children, cards = false }: RevealProps) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+      const queries = { move: "(prefers-reduced-motion: no-preference)", still: "(prefers-reduced-motion: reduce)" };
+      mm.add(queries, (context) => {
+        const shift = context.conditions?.still ? {} : { y: 24 };
         let hidden: HTMLElement[] = [];
         const setup = () => {
           const el = ref.current;
@@ -49,10 +52,10 @@ export function Reveal({ children, cards = false }: RevealProps) {
               context.add(() => {
                 gsap.fromTo(
                   batch,
-                  { opacity: 0, y: 24 },
+                  { opacity: 0, ...shift },
                   {
                     opacity: 1,
-                    y: 0,
+                    ...("y" in shift && { y: 0 }),
                     duration: 0.4,
                     stagger: 0.1,
                     ease: "power2.out",
