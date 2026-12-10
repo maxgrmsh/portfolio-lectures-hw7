@@ -68,7 +68,7 @@ export function Modal({ open, onClose, title, description, media, children }: Mo
             type="button"
             onClick={onClose}
             aria-label="Закрити"
-            className={`-mt-3 -mr-3 shrink-0 cursor-pointer rounded-control p-3 text-ink hover:text-accent ${focusRing}`}
+            className={`-mt-3 -mr-3 shrink-0 cursor-pointer rounded-control p-3 text-ink transition duration-200 ease-out active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 hover:text-accent active:bg-line ${focusRing}`}
           >
             <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="none">
               <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" />

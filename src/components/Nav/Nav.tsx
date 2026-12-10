@@ -127,7 +127,7 @@ export function Nav({ items, ctaLabel, ctaHref, onCtaClick, defaultOpen = false 
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className={`flex cursor-pointer items-center gap-2 rounded-control border-2 border-ink-muted px-4 py-3 font-mono text-label uppercase text-ink hover:border-ink lg:hidden ${focusRing}`}
+          className={`flex cursor-pointer items-center gap-2 rounded-control border-2 border-ink-muted px-4 py-3 font-mono text-label uppercase text-ink transition duration-200 ease-out active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 hover:border-ink hover:bg-surface active:bg-line lg:hidden ${focusRing}`}
         >
           <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none">
             {open ? (
