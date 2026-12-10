@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/motion/PageTransition";
 import { Reveal } from "@/components/motion/Reveal";
 import { AboutCta } from "@/components/sections/AboutCta";
 import { AboutExperience } from "@/components/sections/AboutExperience";
@@ -8,20 +9,22 @@ import { AboutIntro } from "@/components/sections/AboutIntro";
 export default function AboutPage() {
   return (
     /* Секції по порядку з docs/about.md; відстань між ними — токен розкладки section. */
-    <main className="flex flex-col gap-section pb-section">
-      <AboutIntro />
-      <Reveal>
-        <AboutExperience />
-      </Reveal>
-      <Reveal>
-        <AboutFormats />
-      </Reveal>
-      <Reveal>
-        <AboutFacts />
-      </Reveal>
-      <Reveal>
-        <AboutCta />
-      </Reveal>
-    </main>
+    <PageTransition>
+      <main className="flex flex-col gap-section pb-section">
+        <AboutIntro />
+        <Reveal>
+          <AboutExperience />
+        </Reveal>
+        <Reveal>
+          <AboutFormats />
+        </Reveal>
+        <Reveal>
+          <AboutFacts />
+        </Reveal>
+        <Reveal>
+          <AboutCta />
+        </Reveal>
+      </main>
+    </PageTransition>
   );
 }

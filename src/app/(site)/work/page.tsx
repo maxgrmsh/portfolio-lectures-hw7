@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { Reveal } from "@/components/motion/Reveal";
 import { Contact } from "@/components/sections/Contact";
 import { WorkList } from "@/components/sections/WorkList";
@@ -22,40 +23,42 @@ export default async function WorkPage() {
   const works = await getPublishedWorks();
   return (
     /* Секції зверху вниз; відстань між ними — токен розкладки section. */
-    <main className="flex flex-col gap-section pb-section">
-      <section
-        id="work-intro"
-        className="flex scroll-mt-8 flex-col gap-6 pt-8 md:pt-section lg:flex-row lg:items-end lg:justify-between lg:gap-8"
-      >
-        <div className="flex flex-col gap-6">
-          <p className="flex items-start gap-2 font-mono text-label uppercase text-accent">
-            <span className="shrink-0 border-thin border-accent px-2 text-caption">01</span>
-            <span>Роботи</span>
-          </p>
-          <h1 className="font-mono text-display text-ink">Що я вже зробив</h1>
-          <p className="max-w-xl font-sans text-lead text-ink-muted">
-            Продуктовий дизайн, айдентика, дизайн-системи й веб. У кожному кейсі — задача, дослідження,
-            рішення, результат у цифрах і те, що я зробив би інакше.
-          </p>
-        </div>
-        {works.length > 0 && (
-          <p className="font-mono text-label uppercase text-ink-muted lg:pb-2">{casesLabel(works.length)}</p>
-        )}
-      </section>
-
-      <Reveal cards>
-        <section id="work-list" aria-label="Список робіт" className="scroll-mt-8">
-          {works.length > 0 ? (
-            <WorkList works={works} featureFirst headingLevel="h2" />
-          ) : (
-            <p className="font-sans text-lead text-ink-muted">Роботи з&apos;являться тут незабаром.</p>
+    <PageTransition>
+      <main className="flex flex-col gap-section pb-section">
+        <section
+          id="work-intro"
+          className="flex scroll-mt-8 flex-col gap-6 pt-8 md:pt-section lg:flex-row lg:items-end lg:justify-between lg:gap-8"
+        >
+          <div className="flex flex-col gap-6">
+            <p className="flex items-start gap-2 font-mono text-label uppercase text-accent">
+              <span className="shrink-0 border-thin border-accent px-2 text-caption">01</span>
+              <span>Роботи</span>
+            </p>
+            <h1 className="font-mono text-display text-ink">Що я вже зробив</h1>
+            <p className="max-w-xl font-sans text-lead text-ink-muted">
+              Продуктовий дизайн, айдентика, дизайн-системи й веб. У кожному кейсі — задача, дослідження,
+              рішення, результат у цифрах і те, що я зробив би інакше.
+            </p>
+          </div>
+          {works.length > 0 && (
+            <p className="font-mono text-label uppercase text-ink-muted lg:pb-2">{casesLabel(works.length)}</p>
           )}
         </section>
-      </Reveal>
 
-      <Reveal>
-        <Contact index="02" />
-      </Reveal>
-    </main>
+        <Reveal cards>
+          <section id="work-list" aria-label="Список робіт" className="scroll-mt-8">
+            {works.length > 0 ? (
+              <WorkList works={works} featureFirst headingLevel="h2" />
+            ) : (
+              <p className="font-sans text-lead text-ink-muted">Роботи з&apos;являться тут незабаром.</p>
+            )}
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <Contact index="02" />
+        </Reveal>
+      </main>
+    </PageTransition>
   );
 }
