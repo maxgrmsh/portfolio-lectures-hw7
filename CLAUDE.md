@@ -4,7 +4,7 @@
 
 ## Стек
 
-Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/nextjs-vite`) для компонентів.
+Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/nextjs-vite`) для компонентів. Анімації — GSAP (`gsap`, `@gsap/react`).
 Макет: Figma «HW-1 Example».
 
 ## Токени
@@ -30,6 +30,14 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - `WorkCard` — картка роботи: службовий рядок (номер / кейс, рік), обкладинка, роль, назва, опис, теги, «Читати кейс →»; рамка ink, на наведенні accent і підйом на 8px; уся картка — посилання. `variant="featured"` — велика картка (від 1024 обкладинка ліворуч) для першої роботи на /work. Сітку збирає `sections/WorkList.tsx`.
 - `Nav` — навігація: ім'я-логотип → `/`, пункти «Роботи» → `/work`, «Про мене» → `/about` і «Контакти» → `/contact`, кнопка праворуч (`ctaHref` або `onCtaClick`; на сайті «Написати» відкриває вікно заявки). Активну сторінку визначає сам через `usePathname` (`aria-current="page"`), пропа `current` немає. До 1024px (375 і 768) пункти за кнопкою «Меню» (disclosure: `aria-expanded`, `aria-controls`, `hidden`, Escape повертає фокус на кнопку, закривається при зміні адреси й після кліку на пункт); поле натискання кнопки й пунктів не менше 44×44. `app/(site)/layout.tsx` серверний: клієнтські частини шапки — у `Nav.tsx` і `sections/SiteHeader.tsx`. Історії Nav: `parameters.nextjs.appDirectory: true` і `navigation.pathname`.
 - `Modal` — модальне вікно на нативному `<dialog>`: заголовок, підзаголовок, картинка ліворуч, хрестик 44×44; Escape і клік по затемненню закривають, фокус повертається на кнопку. Вміст монтується лише у відкритому вікні.
+
+## Анімації
+
+- Для анімацій використовуємо GSAP; інших бібліотек анімацій не додаємо.
+- Підключення — `src/lib/gsap.ts` (реєструє `useGSAP` і `ScrollTrigger`). `gsap`, `ScrollTrigger`, `useGSAP` імпортуємо лише з `@/lib/gsap`.
+- Код руху — у клієнтських компонентах-обгортках у `src/components/motion/` (теку створює перша анімація). Це не компоненти системи. Сторінки й секції лишаються серверними: вони лише загортають свій вміст в обгортку.
+- Анімація — всередині `useGSAP` зі `scope` на власний `ref`.
+- Хто вимкнув рух у системі (`prefers-reduced-motion`), бачить вміст одразу: це робимо через `gsap.matchMedia()`.
 
 ## Форма заявки
 
@@ -63,6 +71,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 
 - `storybook` — історії й документація компонентів, налаштування й збірка Storybook.
 - `vercel` — превʼю й продакшн-деплой. Продакшн, пуш і злиття в `main` лише після «так» у чаті.
+- `gsap-skills` (плагін GreenSock) — довідка з GSAP: React, ScrollTrigger, таймлайни, продуктивність.
 
 ## Посилання
 
