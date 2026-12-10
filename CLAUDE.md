@@ -37,7 +37,8 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 - Підключення — `src/lib/gsap.ts` (реєструє `useGSAP` і `ScrollTrigger`). `gsap`, `ScrollTrigger`, `useGSAP` імпортуємо лише з `@/lib/gsap`.
 - Код руху — у клієнтських компонентах-обгортках у `src/components/motion/` (теку створює перша анімація). Це не компоненти системи. Сторінки й секції лишаються серверними: вони лише загортають свій вміст в обгортку.
 - Анімація — всередині `useGSAP` зі `scope` на власний `ref`.
-- Хто вимкнув рух у системі (`prefers-reduced-motion`), бачить вміст одразу: це робимо через `gsap.matchMedia()`.
+- Хто вимкнув рух у системі (`prefers-reduced-motion`): зсуви й масштабування прибираємо, проявлення прозорістю й перехід між сторінками лишаємо (`gsap.matchMedia()`, `motion-reduce:` у Tailwind).
+- Мікровзаємодії — лише Tailwind; перехід між сторінками — `<ViewTransition>` (`motion/PageTransition.tsx`) у кожній `page.tsx`. Повні правила — у скілі `animations`.
 
 ## Форма заявки
 
@@ -71,6 +72,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 
 - `storybook` — історії й документація компонентів, налаштування й збірка Storybook.
 - `vercel` — превʼю й продакшн-деплой. Продакшн, пуш і злиття в `main` лише після «так» у чаті.
+- `animations` — правила руху проєкту: поява при скролі, сітка кейсів, стани, перехід між сторінками, зменшений рух.
 - `gsap-skills` (плагін GreenSock) — довідка з GSAP: React, ScrollTrigger, таймлайни, продуктивність.
 
 ## Посилання
