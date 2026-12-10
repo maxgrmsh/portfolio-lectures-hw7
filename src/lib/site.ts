@@ -4,7 +4,7 @@ export const SITE_NAME = "Максим Гармаш";
 /** Адреса бойового сайту без слеша. Vercel сам підставляє VERCEL_PROJECT_PRODUCTION_URL (домен без https://). */
 export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://portfolio-lectures-hw6.vercel.app";
+  : "https://portfolio-lectures-hw7.vercel.app";
 
 /** Спільна картинка для шерингу (1200×630, JPG): лежить у public/, її беруть сторінки без власної OG-картинки. */
 export const DEFAULT_OG_IMAGE = {

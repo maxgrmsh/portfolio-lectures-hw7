@@ -8,7 +8,7 @@ export const isGithubStorage =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
 /** Репозиторій з кейсами: сюди пише адмінка, звідси читає превʼю чернеток. */
-export const GITHUB_REPO = "maxgrmsh/portfolio-lectures-hw6";
+export const GITHUB_REPO = "maxgrmsh/portfolio-lectures-hw7";
 
 export default config({
   storage: isGithubStorage ? { kind: "github", repo: GITHUB_REPO } : { kind: "local" },
