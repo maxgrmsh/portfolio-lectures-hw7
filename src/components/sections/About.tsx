@@ -15,11 +15,11 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="flex scroll-mt-8 flex-col gap-8">
       <SectionHeader id="about-title" index="04" label="Про мене" title="Коротко про мене" />
       <div className="flex flex-col items-start gap-4 md:max-w-xl">
-        <p className="font-sans text-lead text-ink">
+        <p data-motion="rise" className="font-sans text-lead text-ink">
           Понад 7 років у дизайні, з них 4 роки дизайнером у Ґвара Медіа, зараз — у GoIT. Проєктую застосунки, айдентику й сайти, будую дизайн-системи
           і викладаю дизайн та роботу з AI у GoIT, Neoversity й на тренінгах ЦЕДЕМ.
         </p>
-        <Link href="/about" className={linkStyle}>
+        <Link href="/about" data-motion="rise" className={linkStyle}>
           Більше про мене
         </Link>
       </div>

@@ -54,7 +54,7 @@ function Logo({ active }: { active: boolean }) {
       >
         maxharmash
       </span>
-      <span aria-hidden="true" className="h-5 w-3 bg-accent" />
+      <span aria-hidden="true" className="h-5 w-3 animate-caret bg-accent motion-reduce:animate-none" />
     </Link>
   );
 }
@@ -144,7 +144,7 @@ export function Nav({ items, ctaLabel, ctaHref, onCtaClick, defaultOpen = false 
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full rounded-card border-2 border-ink bg-canvas px-4 lg:hidden"
+        className="absolute inset-x-0 top-full rounded-card border-2 border-ink bg-canvas px-4 transition duration-200 ease-out starting:-translate-y-2 starting:opacity-0 motion-reduce:starting:translate-y-0 lg:hidden"
       >
         <ul className="flex flex-col py-2">
           {items.map((item) => (

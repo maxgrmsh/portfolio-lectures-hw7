@@ -1,3 +1,4 @@
+import { Rule } from "@/components/motion/Rule";
 import { ContactDialogButton } from "./ContactDialog";
 import { SectionHeader } from "./SectionHeader";
 
@@ -34,8 +35,11 @@ export function Process() {
         {steps.map((step) => (
           <li
             key={step.index}
-            className="group grid gap-3 border-b-2 border-line py-6 transition-colors first:border-t-2 hover:border-ink md:grid-cols-12 md:items-baseline md:gap-6"
+            data-motion="rise"
+            className="group relative grid gap-3 py-6 md:grid-cols-12 md:items-baseline md:gap-6"
           >
+            {step.index === "01" && <Rule edge="top" />}
+            <Rule className="bg-line transition-colors group-hover:bg-ink" />
             <span className="font-mono text-display text-accent md:col-span-2">{step.index}</span>
             <h3 className="font-mono text-heading text-ink md:col-span-4">{step.title}</h3>
             <p className="font-sans text-lead text-ink-muted md:col-span-6">{step.text}</p>
@@ -43,7 +47,7 @@ export function Process() {
         ))}
       </ol>
       {/* 375: кнопка на всю ширину; від 768 — за шириною тексту. */}
-      <div className="grid md:flex">
+      <div data-motion="rise" className="grid md:flex">
         <ContactDialogButton variant="secondary">Обговорити проєкт</ContactDialogButton>
       </div>
     </section>

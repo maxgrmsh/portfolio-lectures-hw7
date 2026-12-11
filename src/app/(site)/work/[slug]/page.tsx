@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ReadingProgress } from "@/components/motion/ReadingProgress";
+import { Rule } from "@/components/motion/Rule";
 import { PageTransition } from "@/components/motion/PageTransition";
-import { Reveal } from "@/components/motion/Reveal";
+import { PageMotion } from "@/components/motion/PageMotion";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button/Button";
 import { Contact } from "@/components/sections/Contact";
@@ -58,7 +60,8 @@ const backLink =
 /** Рядок у колонці фактів: мітка моноширинним і значення. */
 function Fact({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`flex flex-col gap-2 border-t-2 border-ink pt-3 ${className}`}>
+    <div data-motion="rise" className={`relative flex flex-col gap-2 pt-3 ${className}`}>
+      <Rule edge="top" className="bg-ink" />
       <dt className="font-mono text-caption uppercase text-ink-muted">{label}</dt>
       <dd className="font-sans text-body text-ink">{children}</dd>
     </div>
@@ -79,23 +82,24 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
 
   return (
     <PageTransition>
-      <main className="flex flex-col gap-section pb-section">
+      <PageMotion className="flex flex-col gap-section pb-section">
+        <ReadingProgress />
         <article className="flex flex-col gap-8 pt-8 md:pt-section">
           <header className="flex flex-col gap-6">
-            <Link href="/work" className={backLink}>
+            <Link href="/work" data-motion="rise" className={backLink}>
               ← Усі роботи
             </Link>
-            <p className="flex items-center gap-2 font-mono text-label uppercase text-accent">
+            <p data-motion="rise" className="flex items-center gap-2 font-mono text-label uppercase text-accent">
               <span className="border-thin border-accent px-2 text-caption">{caseIndex ?? "—"}</span>
               <span>Кейс{work.year ? ` · ${work.year}` : ""}</span>
             </p>
-            <h1 className="max-w-4xl font-mono text-display text-ink">{work.title}</h1>
-            {work.summary && <p className="max-w-2xl font-sans text-lead text-ink-muted">{work.summary}</p>}
+            <h1 data-motion="words" className="max-w-4xl font-mono text-display text-ink">{work.title}</h1>
+            {work.summary && <p data-motion="rise" className="max-w-2xl font-sans text-lead text-ink-muted">{work.summary}</p>}
           </header>
 
           {/* Обкладинка заповнює рамку з фіксованою пропорцією, тож будь-яка картинка не змінює верстку. */}
           {work.cover && (
-            <div className="relative aspect-4/3 w-full overflow-hidden border-2 border-ink bg-line md:aspect-video lg:aspect-cover">
+            <div data-motion="image" data-parallax="" className="relative aspect-4/3 w-full overflow-hidden border-2 border-ink bg-line md:aspect-video lg:aspect-cover">
               <Image
                 src={work.cover}
                 alt={work.coverAlt}
@@ -127,7 +131,7 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
                     </Fact>
                   )}
                 </dl>
-                <div className="hidden flex-col gap-3 border-2 border-ink bg-surface p-4 lg:flex">
+                <div data-motion="card" className="hidden flex-col gap-3 border-2 border-ink bg-surface p-4 lg:flex">
                   <p className="font-mono text-title text-ink">Маєте схожу задачу?</p>
                   <p className="font-sans text-body text-ink-muted">Розкажіть про продукт і терміни — відповім, з чого почати.</p>
                   <Button href="#contact" size="md">
@@ -143,7 +147,6 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
         </article>
 
         {others.length > 0 && (
-          <Reveal>
             <section id="work-others" aria-labelledby="work-others-title" className="flex scroll-mt-8 flex-col gap-8">
               <SectionHeader id="work-others-title" index="02" label="Роботи" title="Інші роботи">
                 <Link href="/work" className={backLink}>
@@ -152,13 +155,10 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
               </SectionHeader>
               <WorkList works={others} indexes={otherIndexes} />
             </section>
-          </Reveal>
         )}
 
-        <Reveal>
           <Contact index={others.length > 0 ? "03" : "02"} />
-        </Reveal>
-      </main>
+      </PageMotion>
     </PageTransition>
   );
 }

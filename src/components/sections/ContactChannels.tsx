@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Rule } from "@/components/motion/Rule";
 import { Button } from "@/components/Button/Button";
 
 // Канали зв’язку: пошта й LinkedIn (текст посилання і повна адреса).
@@ -50,7 +51,8 @@ export function ContactChannels() {
   return (
     <section id="contact-channels" aria-label="Канали зв'язку" className="flex scroll-mt-8 flex-col">
       <ul className="flex flex-col">
-        <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-12 md:items-center md:gap-6">
+        <li data-motion="rise" className="relative grid gap-4 py-6 md:grid-cols-12 md:items-center md:gap-6">
+          <Rule />
           <span className="font-mono text-label uppercase text-accent md:col-span-3">Пошта</span>
           <a href={`mailto:${EMAIL}`} className={`min-w-0 break-words md:col-span-5 ${linkStyle}`}>
             {EMAIL}
@@ -65,7 +67,8 @@ export function ContactChannels() {
             </span>
           </div>
         </li>
-        <li className="grid gap-4 border-b-2 border-line py-6 md:grid-cols-12 md:items-center md:gap-6">
+        <li data-motion="rise" className="relative grid gap-4 py-6 md:grid-cols-12 md:items-center md:gap-6">
+          <Rule />
           <span className="font-mono text-label uppercase text-accent md:col-span-3">LinkedIn</span>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={`min-w-0 break-words md:col-span-5 ${linkStyle}`}>
             {LINKEDIN}

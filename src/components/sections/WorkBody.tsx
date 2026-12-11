@@ -72,6 +72,7 @@ function BodyImage({ src, alt, size }: { src: string; alt: string; size: Size | 
       height={size.height}
       sizes="(min-width: 768px) 768px, 100vw"
       unoptimized={unoptimized}
+      data-motion="image"
       className={`h-auto ${width} border-2 border-line bg-line`}
     />
   );
@@ -110,7 +111,7 @@ function render(
       const only = node.children.length === 1 ? node.children[0] : null;
       if (only && isImage(only)) return render(only, sizes, srcMap, key);
       return (
-        <p key={key} className={textClass}>
+        <p key={key} data-motion="rise" className={textClass}>
           {children}
         </p>
       );
@@ -124,7 +125,7 @@ function render(
     case "h1":
     case "h2":
       return (
-        <h2 key={key} className="pt-4 font-mono text-heading text-ink">
+        <h2 key={key} data-motion="rise" className="pt-4 font-mono text-heading text-ink">
           {children}
         </h2>
       );
@@ -133,19 +134,19 @@ function render(
     case "h5":
     case "h6":
       return (
-        <h3 key={key} className="pt-2 font-mono text-title text-ink">
+        <h3 key={key} data-motion="rise" className="pt-2 font-mono text-title text-ink">
           {children}
         </h3>
       );
     case "ul":
       return (
-        <ul key={key} className={`${textClass} list-disc pl-6`}>
+        <ul key={key} data-motion="rise" className={`${textClass} list-disc pl-6`}>
           {children}
         </ul>
       );
     case "ol":
       return (
-        <ol key={key} className={`${textClass} list-decimal pl-6`}>
+        <ol key={key} data-motion="rise" className={`${textClass} list-decimal pl-6`}>
           {children}
         </ol>
       );

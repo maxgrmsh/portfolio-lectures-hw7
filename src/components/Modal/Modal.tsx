@@ -50,7 +50,7 @@ export function Modal({ open, onClose, title, description, media, children }: Mo
       }}
       className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto bg-transparent p-4 text-ink backdrop:bg-ink/60 open:flex open:flex-col md:p-8"
     >
-      <div className="mx-auto my-auto flex w-full max-w-xl flex-col gap-6 rounded-card border-2 border-ink bg-canvas p-4 md:p-8">
+      <div className="mx-auto my-auto flex w-full max-w-xl flex-col gap-6 rounded-card border-2 border-ink bg-canvas p-4 transition duration-300 ease-out starting:translate-y-8 starting:opacity-0 motion-reduce:starting:translate-y-0 md:p-8">
         <div className="flex items-start gap-4">
           {media}
           <div className="flex min-w-0 flex-1 flex-col gap-2">

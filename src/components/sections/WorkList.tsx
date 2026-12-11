@@ -14,7 +14,7 @@ export interface WorkListProps {
 /**
  * Сітка карток робіт: 375 — одна колонка, 768 — дві, від 1024 — три (або дві під великою карткою).
  * Картки в ряду однакової висоти.
- * `data-reveal-item` позначає картки для появи по черзі (`<Reveal cards>` довкола секції чи сітки).
+ * `data-motion="card"` позначає картки для появи по черзі (`PageMotion`).
  */
 export function WorkList({ works, featureFirst = false, indexes, headingLevel = "h3" }: WorkListProps) {
   const [first, ...rest] = works;
@@ -24,7 +24,7 @@ export function WorkList({ works, featureFirst = false, indexes, headingLevel = 
   return (
     <div className="flex flex-col gap-8">
       {featureFirst && first && (
-        <div data-reveal-item>
+        <div data-motion="card">
           <WorkCard
             variant="featured"
             headingLevel={headingLevel}
@@ -46,7 +46,7 @@ export function WorkList({ works, featureFirst = false, indexes, headingLevel = 
             // У сітці з великою першою карткою непарна остання не лишається сама: стає великою на всю ширину.
             const lastAlone = featureFirst && items.length % 2 === 1 && i === items.length - 1;
             return (
-            <li key={work.slug} data-reveal-item className={`flex ${lastAlone ? "md:col-span-2" : ""}`}>
+            <li key={work.slug} data-motion="card" className={`flex ${lastAlone ? "md:col-span-2" : ""}`}>
               <div className="w-full">
                 <WorkCard
                   variant={lastAlone ? "featured" : "default"}

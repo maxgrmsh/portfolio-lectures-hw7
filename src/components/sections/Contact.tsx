@@ -16,21 +16,22 @@ export function Contact({ index = "05" }: { index?: string } = {}) {
     <section
       id="contact"
       aria-labelledby="contact-title"
+      data-motion="card"
       className="grid scroll-mt-8 gap-8 rounded-card border-2 border-ink bg-canvas p-4 md:p-8 lg:grid-cols-2 lg:gap-section"
     >
       <div className="flex flex-col gap-6">
-        <p className="flex items-center gap-2 font-mono text-label uppercase text-accent">
+        <p data-motion="rise" className="flex items-center gap-2 font-mono text-label uppercase text-accent">
           <span className="border-thin border-accent px-2 text-caption">{index}</span>
           <span>Заявка</span>
         </p>
-        <h2 id="contact-title" className="font-mono text-headline text-ink">
+        <h2 id="contact-title" data-motion="words" className="font-mono text-headline text-ink">
           Розкажіть про задачу
         </h2>
-        <p className="font-sans text-lead text-ink-muted">
+        <p data-motion="rise" className="font-sans text-lead text-ink-muted">
           Можна без готового ТЗ: опишіть продукт, для кого він і які терміни.
         </p>
       </div>
-      <div className="flex flex-col gap-3">
+      <div data-motion="rise" className="flex flex-col gap-3">
         <ContactForm />
         <p className="font-sans text-caption text-ink-muted">
           Інші способи зв&apos;язку — на сторінці{" "}

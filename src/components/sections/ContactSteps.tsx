@@ -1,3 +1,4 @@
+import { Rule } from "@/components/motion/Rule";
 import { SectionHeader } from "./SectionHeader";
 
 const steps = [
@@ -24,7 +25,8 @@ export function ContactSteps() {
       <SectionHeader id="contact-steps-title" index="02" label="Як усе відбувається" title="Після вашого листа" />
       <ol className="grid gap-6 md:grid-cols-3">
         {steps.map((step) => (
-          <li key={step.index} className="flex flex-col gap-3 border-t-2 border-line pt-6">
+          <li key={step.index} data-motion="rise" className="relative flex flex-col gap-3 pt-6">
+            <Rule edge="top" />
             <span className="font-mono text-heading text-accent">{step.index}</span>
             <h3 className="font-mono text-heading text-ink">{step.title}</h3>
             <p className="font-sans text-lead text-ink-muted">{step.text}</p>

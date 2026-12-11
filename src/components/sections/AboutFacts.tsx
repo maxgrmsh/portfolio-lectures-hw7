@@ -1,3 +1,4 @@
+import { Rule } from "@/components/motion/Rule";
 import { SectionHeader } from "./SectionHeader";
 
 const facts = [
@@ -17,7 +18,8 @@ export function AboutFacts() {
       <SectionHeader id="about-facts-title" index="04" label="Факти" title="Кілька фактів про мене" />
       <ol className="grid lg:grid-cols-2 lg:gap-x-section">
         {facts.map((fact) => (
-          <li key={fact.index} className="flex items-baseline gap-4 border-b-2 border-line py-6">
+          <li key={fact.index} data-motion="rise" className="relative flex items-baseline gap-4 py-6">
+            <Rule />
             <span className="shrink-0 font-mono text-heading text-accent">{fact.index}</span>
             <p className="min-w-0 font-sans text-lead text-ink">{fact.text}</p>
           </li>

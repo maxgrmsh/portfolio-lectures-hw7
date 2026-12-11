@@ -34,9 +34,10 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4. Storybook 10 (`@storybook/ne
 ## Анімації
 
 - Для анімацій використовуємо GSAP; інших бібліотек анімацій не додаємо.
-- Підключення — `src/lib/gsap.ts` (реєструє `useGSAP` і `ScrollTrigger`). `gsap`, `ScrollTrigger`, `useGSAP` імпортуємо лише з `@/lib/gsap`.
+- Підключення — `src/lib/gsap.ts` (реєструє `useGSAP`, `ScrollTrigger`, `SplitText`). Їх імпортуємо лише з `@/lib/gsap`.
 - Код руху — у клієнтських компонентах-обгортках у `src/components/motion/`. Це не компоненти системи. Сторінки й секції лишаються серверними: вони лише загортають свій вміст в обгортку.
 - Анімація — всередині `useGSAP` зі `scope` на власний `ref`.
+- Кожен екран кожної сторінки має помітний рух, перший теж. `page.tsx` загортає секції в `PageMotion` (він і є `<main>`), а елементи в секціях позначаємо атрибутом `data-motion`: `words` (заголовок), `rise` (текст, рядок), `card`, `image`; лінії — `<Rule />`.
 - Хто вимкнув рух у системі (`prefers-reduced-motion`): зсуви й масштабування прибираємо, проявлення прозорістю й перехід між сторінками лишаємо (`gsap.matchMedia()`, `motion-reduce:` у Tailwind).
 - Мікровзаємодії — лише Tailwind; перехід між сторінками — `<ViewTransition>` без GSAP (`motion/PageTransition.tsx`, не клієнтський компонент) у кожній `page.tsx`. Повні правила — у скілі `animations`.
 

@@ -11,6 +11,7 @@ export function AboutCta() {
     <section
       id="about-cta"
       aria-labelledby="about-cta-title"
+      data-motion="card"
       className="grid scroll-mt-8 gap-8 rounded-card border-2 border-ink bg-canvas p-4 md:flex md:items-center md:justify-between md:p-8"
     >
       <h2 id="about-cta-title" className="sr-only">

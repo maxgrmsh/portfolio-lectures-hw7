@@ -7,17 +7,17 @@ export function ContactIntro() {
   return (
     <section id="contact-intro" className="grid scroll-mt-8 gap-8 pt-8 md:pt-section lg:grid-cols-12 lg:items-end">
       <div className="flex flex-col gap-6 lg:col-span-8">
-        <p className="flex items-start gap-2 font-mono text-label uppercase text-accent">
+        <p data-motion="rise" className="flex items-start gap-2 font-mono text-label uppercase text-accent">
           <span className="shrink-0 border-thin border-accent px-2 text-caption">01</span>
           <span>Контакти</span>
         </p>
-        <h1 className="font-mono text-display text-ink">Контакти</h1>
-        <p className="max-w-xl font-sans text-lead text-ink">Розкажіть про задачу або просто напишіть.</p>
-        <p className="max-w-xl font-sans text-lead text-ink-muted">
+        <h1 data-motion="words" className="font-mono text-display text-ink">Контакти</h1>
+        <p data-motion="rise" className="max-w-xl font-sans text-lead text-ink">Розкажіть про задачу або просто напишіть.</p>
+        <p data-motion="rise" className="max-w-xl font-sans text-lead text-ink-muted">
           У першому листі напишіть, що за продукт, для кого він і які терміни. Готове ТЗ не потрібне.
         </p>
       </div>
-      <div className="flex flex-col gap-3 rounded-card border-2 border-ink bg-surface p-6 lg:col-span-4">
+      <div data-motion="card" className="flex flex-col gap-3 rounded-card border-2 border-ink bg-surface p-6 lg:col-span-4">
         <p className="font-mono text-label uppercase text-ink-muted">Час відповіді</p>
         <p className="font-mono text-headline text-ink">1 робочий день</p>
         <p className="font-sans text-body text-ink-muted">На пошту й форму. У LinkedIn відповідаю повільніше.</p>

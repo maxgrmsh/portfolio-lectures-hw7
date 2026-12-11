@@ -1,3 +1,4 @@
+import { Rule } from "@/components/motion/Rule";
 import Image from "next/image";
 import workdesk from "@/assets/about/workdesk.jpg";
 import { SectionHeader } from "./SectionHeader";
@@ -29,14 +30,18 @@ export function AboutExperience() {
         {places.map((place) => (
           <li
             key={place.org}
-            className="grid gap-2 border-b-2 border-line py-6 first:border-t-2 md:grid-cols-12 md:items-baseline md:gap-6"
+            data-motion="rise"
+            className="relative grid gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-6"
           >
+            {place === places[0] && <Rule edge="top" />}
+            <Rule />
             <h3 className="font-mono text-heading text-ink md:col-span-3">{place.org}</h3>
             <p className="font-mono text-label uppercase text-accent md:col-span-3">{place.role}</p>
             <p className="font-sans text-lead text-ink-muted md:col-span-6">{place.text}</p>
           </li>
         ))}
       </ul>
+      <div data-motion="image" data-parallax="" className="overflow-hidden">
       <Image
         src={workdesk}
         alt="Стіл: газети й друкарські відбитки, блокнот зі схемою процесу і ноутбук зі схемою процесу"
@@ -44,6 +49,7 @@ export function AboutExperience() {
         placeholder="blur"
         className="aspect-video w-full object-cover"
       />
+      </div>
     </section>
   );
 }

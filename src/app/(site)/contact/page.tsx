@@ -1,5 +1,5 @@
 import { PageTransition } from "@/components/motion/PageTransition";
-import { Reveal } from "@/components/motion/Reveal";
+import { PageMotion } from "@/components/motion/PageMotion";
 import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFaq } from "@/components/sections/ContactFaq";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
@@ -10,21 +10,13 @@ export default function ContactPage() {
   return (
     /* Секції по порядку з docs/contact.md; відстань між ними — токен розкладки section. */
     <PageTransition>
-      <main className="flex flex-col gap-section pb-section">
+      <PageMotion className="flex flex-col gap-section pb-section">
         <ContactIntro />
-        <Reveal>
           <ContactChannels />
-        </Reveal>
-        <Reveal>
           <ContactSteps />
-        </Reveal>
-        <Reveal>
           <ContactFormSection />
-        </Reveal>
-        <Reveal>
           <ContactFaq />
-        </Reveal>
-      </main>
+      </PageMotion>
     </PageTransition>
   );
 }

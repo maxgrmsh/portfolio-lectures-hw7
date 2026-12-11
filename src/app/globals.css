@@ -89,6 +89,14 @@
      Набору 8–32px не вистачає, щоб відтворити макет 1440px. */
   --container-page: 1224px; /* ширина контенту, max-w-page; на 1440px дає поля по 108px */
   --spacing-section: 72px; /* відстань між великими блоками: gap-section, pt-section */
+
+  /* ---------- Рух ---------- */
+  --animate-caret: caret 1s step-end 4; /* курсор логотипа блимає 4 рази після завантаження: animate-caret */
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 /* next/font створює змінні --font-martian, --font-geologica, --font-caveat. */
@@ -148,4 +156,41 @@
 ::view-transition-old(.page-fade),
 ::view-transition-new(.page-fade) {
   animation-duration: 200ms;
+}
+
+/* Рух (components/motion/PageMotion.tsx). До появи елементи приховані одразу, ще до запуску JS: інакше вони б блимали.
+   Лише всередині сторінки з PageMotion, лише на екрані й лише коли скрипти ввімкнені. */
+@media screen and (scripting: enabled) {
+  [data-motion-root] [data-motion]:not([data-shown]) {
+    opacity: 0;
+  }
+  /* Запобіжник: якщо JS не запустився за 4 секунди, вміст з'являється сам. */
+  [data-motion-root]:not([data-motion-ready]) [data-motion]:not([data-shown]) {
+    animation: motion-failsafe 1ms 4s forwards;
+  }
+}
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Питання FAQ розгортаються плавно (де браузер уміє; інакше — одразу). */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 300ms ease-out,
+      opacity 300ms ease-out,
+      content-visibility 300ms allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
 }

@@ -1,5 +1,4 @@
 import { Button } from "@/components/Button/Button";
-import { Reveal } from "@/components/motion/Reveal";
 import { getPublishedWorks } from "@/lib/work";
 import { SectionHeader } from "./SectionHeader";
 import { WorkList } from "./WorkList";
@@ -20,10 +19,8 @@ export async function Work() {
       <SectionHeader id="work-title" index="03" label="Роботи" title="Що я вже зробив">
         Застосунки, айдентика, дизайн-системи й сайти — від дослідження до результату.
       </SectionHeader>
-      <Reveal cards>
-        <WorkList works={works} />
-      </Reveal>
-      <div className="grid md:flex">
+      <WorkList works={works} />
+      <div data-motion="rise" className="grid md:flex">
         <Button href="/work" variant="secondary" size="lg">
           Усі роботи →
         </Button>
